@@ -1,0 +1,24 @@
+# Maven / Java
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Logs
+*.log
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# Uploads / temporary files
+uploads/
+
+# OS metadata
+.DS_Store
+Thumbs.db

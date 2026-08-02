@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HirePulse — Next-Gen Job Portal</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a class="brand" onclick="switchView('view-job-listings')">
+        <div class="brand-icon">H</div>
+        <span>HirePulse</span>
+      </a>
+
+      <nav>
+        <ul class="nav-menu">
+          <li>
+            <button id="nav-jobs" class="nav-btn active" onclick="switchView('view-job-listings')">
+              🔍 Explore Jobs
+            </button>
+          </li>
+          <li>
+            <button id="nav-candidate" class="nav-btn" onclick="switchView('view-candidate-dashboard')">
+              📑 Candidate Dashboard
+            </button>
+          </li>
+          <li>
+            <button id="nav-employer" class="nav-btn" onclick="switchView('view-employer-dashboard')">
+              💼 Employer Board
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="main-content">
+
+    <!-- VIEW 1: Job Listings View -->
+    <section id="view-job-listings" class="view-panel active">
+      <div class="hero-section">
+        <h1 class="hero-title">Find Your Dream Tech Role</h1>
+        <p class="hero-subtitle">Discover high-impact opportunities at top engineering companies and innovative AI startups.</p>
+      </div>
+
+      <!-- Sticky Search & Filter Chips -->
+      <div class="search-filter-container">
+        <div class="search-bar">
+          <span style="font-size: 1.2rem; color: var(--text-muted);">🔍</span>
+          <input type="text" id="search-input" placeholder="Search by job title, tech stack, or keyword..." autocomplete="off">
+        </div>
+
+        <div class="filter-chips">
+          <div class="filter-chip-group">
+            <select id="filter-location" class="filter-select">
+              <option value="ALL">📍 All Locations</option>
+              <option value="New York">New York</option>
+              <option value="San Francisco">San Francisco</option>
+              <option value="Austin">Austin</option>
+              <option value="Remote">Remote Only</option>
+            </select>
+          </div>
+
+          <div class="filter-chip-group">
+            <select id="filter-jobtype" class="filter-select">
+              <option value="ALL">⚡ All Job Types</option>
+              <option value="FULL_TIME">Full Time</option>
+              <option value="REMOTE">Remote</option>
+              <option value="INTERNSHIP">Internship</option>
+            </select>
+          </div>
+
+          <div class="filter-chip-group">
+            <select id="filter-experience" class="filter-select">
+              <option value="ALL">🎯 Experience Level</option>
+              <option value="FRESHER">Fresher (Entry)</option>
+              <option value="ONE_TO_THREE_YEARS">1 - 3 Years</option>
+              <option value="THREE_TO_FIVE_YEARS">3 - 5+ Years</option>
+            </select>
+          </div>
+
+          <button class="btn-reset-filters" onclick="resetFilters()">Reset Filters</button>
+        </div>
+      </div>
+
+      <!-- Job Cards Grid Container -->
+      <div id="jobs-grid-container" class="jobs-grid">
+        <!-- Dynamic Cards or Skeletons injected by script.js -->
+      </div>
+    </section>
+
+
+    <!-- VIEW 2: Job Detail View -->
+    <section id="view-job-detail" class="view-panel">
+      <button class="btn-back" onclick="switchView('view-job-listings')">
+        ← Back to Job Openings
+      </button>
+
+      <div class="job-detail-layout">
+        <div class="detail-content">
+          <div class="detail-header">
+            <div id="detail-company" class="company-name">Company Name</div>
+            <h1 id="detail-title" class="detail-title">Job Title Loading...</h1>
+
+            <div class="detail-meta-list">
+              <span id="detail-location">📍 Location</span>
+              <span id="detail-type-badge" class="badge badge-full-time">Type</span>
+              <span id="detail-experience">🎯 Experience</span>
+              <span id="detail-posted">Posted 2 days ago</span>
+            </div>
+          </div>
+
+          <h3 class="section-title">Job Overview</h3>
+          <p id="detail-description" class="detail-body">Job description paragraph...</p>
+
+          <h3 class="section-title">Requirements & Qualifications</h3>
+          <p id="detail-requirements" class="detail-body">Requirements text list...</p>
+        </div>
+
+        <div class="detail-sidebar">
+          <div class="company-card">
+            <h3 style="margin-bottom: var(--space-xs);" id="sidebar-company-name">Company Name</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: var(--space-md);" id="sidebar-company-desc">Company description here.</p>
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: var(--space-lg);">
+              <div>🌐 Website: <a id="sidebar-company-website" style="color: var(--accent); text-decoration: none;" href="#" target="_blank">visit site</a></div>
+              <div>📍 HQ: <span id="sidebar-company-location">Location</span></div>
+            </div>
+
+            <button class="btn-primary" onclick="openApplyModal()">
+              🚀 Apply Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- VIEW 3: Candidate Dashboard View -->
+    <section id="view-candidate-dashboard" class="view-panel">
+      <div style="margin-bottom: var(--space-xl);">
+        <h1 style="font-size: 2rem; font-weight: 800; margin-bottom: var(--space-xs);">Candidate Dashboard</h1>
+        <p style="color: var(--text-secondary);">Track real-time status of your active job applications.</p>
+      </div>
+
+      <div id="applications-list-container" class="applications-list">
+        <!-- Applications rendered dynamically -->
+      </div>
+    </section>
+
+
+    <!-- VIEW 4: Employer Kanban Board View -->
+    <section id="view-employer-dashboard" class="view-panel">
+      <div style="margin-bottom: var(--space-xl);">
+        <h1 style="font-size: 2rem; font-weight: 800; margin-bottom: var(--space-xs);">Employer Applicant Kanban Board</h1>
+        <p style="color: var(--text-secondary);">Drag and drop candidate cards to update their application pipeline status.</p>
+      </div>
+
+      <div class="kanban-board">
+        <!-- Column 1: Applied -->
+        <div class="kanban-column" data-status="APPLIED">
+          <div class="column-header">
+            <span class="column-title" style="color: var(--status-applied);">📥 Applied</span>
+            <span id="count-APPLIED" style="font-weight: bold; font-size: 0.85rem; background: var(--bg-card); padding: 2px 8px; border-radius: 12px;">0</span>
+          </div>
+          <div class="applicant-cards-container" id="col-APPLIED"></div>
+        </div>
+
+        <!-- Column 2: Shortlisted -->
+        <div class="kanban-column" data-status="SHORTLISTED">
+          <div class="column-header">
+            <span class="column-title" style="color: var(--status-shortlisted);">⭐ Shortlisted</span>
+            <span id="count-SHORTLISTED" style="font-weight: bold; font-size: 0.85rem; background: var(--bg-card); padding: 2px 8px; border-radius: 12px;">0</span>
+          </div>
+          <div class="applicant-cards-container" id="col-SHORTLISTED"></div>
+        </div>
+
+        <!-- Column 3: Hired -->
+        <div class="kanban-column" data-status="HIRED">
+          <div class="column-header">
+            <span class="column-title" style="color: var(--status-hired);">🎉 Hired</span>
+            <span id="count-HIRED" style="font-weight: bold; font-size: 0.85rem; background: var(--bg-card); padding: 2px 8px; border-radius: 12px;">0</span>
+          </div>
+          <div class="applicant-cards-container" id="col-HIRED"></div>
+        </div>
+
+        <!-- Column 4: Rejected -->
+        <div class="kanban-column" data-status="REJECTED">
+          <div class="column-header">
+            <span class="column-title" style="color: var(--status-rejected);">🚫 Rejected</span>
+            <span id="count-REJECTED" style="font-weight: bold; font-size: 0.85rem; background: var(--bg-card); padding: 2px 8px; border-radius: 12px;">0</span>
+          </div>
+          <div class="applicant-cards-container" id="col-REJECTED"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- Application Modal -->
+  <div id="apply-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-job-title" style="font-size: 1.35rem; font-weight: 700;">Submit Application</h2>
+        <button class="modal-close" onclick="closeApplyModal()">&times;</button>
+      </div>
+
+      <form id="apply-form" onsubmit="handleApplicationSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">Resume Document (PDF, DOC, DOCX - Max 5MB)</label>
+          <div id="dropzone" class="dropzone" onclick="document.getElementById('resume-file-input').click()">
+            <div class="dropzone-icon">📄</div>
+            <div style="font-weight: 600;">Drag & drop your resume here</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">or click to browse files</div>
+            <div id="file-name-display" class="file-name-display"></div>
+          </div>
+          <input type="file" id="resume-file-input" accept=".pdf,.doc,.docx" style="display: none;" onchange="handleFileSelected(this.files[0])">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Cover Note / Pitch (Optional)</label>
+          <textarea id="cover-note-input" class="form-textarea" placeholder="Why are you a great fit for this role?"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">
+          Submit Application
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Client JavaScript Files -->
+  <script src="api.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

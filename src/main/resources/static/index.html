@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HirePulse — Modern Job Portal</title>
+  <meta name="description" content="HirePulse is a next-generation job portal connecting top talent with leading tech companies.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a class="brand" onclick="navigate('jobs')">
+        <div class="brand-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div>
+        <span>HirePulse</span>
+      </a>
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <!-- Dynamically populated by script.js -->
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main-content" id="main-content">
+
+    <!-- VIEW: AUTH - LOGIN -->
+    <section id="view-login" class="view-panel">
+      <div class="auth-wrapper">
+        <div class="auth-card">
+          <div class="auth-header">
+            <div class="auth-logo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div>
+            <h1 class="auth-title">Welcome back</h1>
+            <p class="auth-subtitle">Sign in to your HirePulse account</p>
+          </div>
+          <form id="login-form" onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input type="email" id="login-email" class="form-input" placeholder="you@company.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <input type="password" id="login-password" class="form-input" placeholder="Enter your password" required>
+            </div>
+            <div id="login-error" class="form-error"></div>
+            <button type="submit" class="btn-primary" id="login-btn">
+              <span>Sign In</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </form>
+          <div class="auth-footer">
+            Don't have an account? <a onclick="navigate('register')">Create one</a>
+          </div>
+          <div class="auth-demo-box">
+            <p class="demo-title">Demo Accounts</p>
+            <div class="demo-accounts">
+              <button class="demo-btn" onclick="fillDemo('employer@razorpay.com','password123')">
+                <span class="demo-role">Employer</span> employer@razorpay.com
+              </button>
+              <button class="demo-btn" onclick="fillDemo('candidate@dev.com','password123')">
+                <span class="demo-role">Candidate</span> candidate@dev.com
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: AUTH - REGISTER -->
+    <section id="view-register" class="view-panel">
+      <div class="auth-wrapper">
+        <div class="auth-card">
+          <div class="auth-header">
+            <div class="auth-logo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg></div>
+            <h1 class="auth-title">Create your account</h1>
+            <p class="auth-subtitle">Join HirePulse and start your journey</p>
+          </div>
+          <form id="register-form" onsubmit="handleRegister(event)">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" id="reg-name" class="form-input" placeholder="Rahul Sharma" required minlength="2">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input type="email" id="reg-email" class="form-input" placeholder="you@company.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <input type="password" id="reg-password" class="form-input" placeholder="Min 6 characters" required minlength="6">
+            </div>
+            <div class="form-group">
+              <label class="form-label">I am a</label>
+              <div class="role-selector">
+                <label class="role-option">
+                  <input type="radio" name="role" value="CANDIDATE" checked>
+                  <div class="role-card">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span>Job Seeker</span>
+                  </div>
+                </label>
+                <label class="role-option">
+                  <input type="radio" name="role" value="EMPLOYER">
+                  <div class="role-card">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+                    <span>Employer</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+            <div id="register-error" class="form-error"></div>
+            <button type="submit" class="btn-primary" id="register-btn">
+              <span>Create Account</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </form>
+          <div class="auth-footer">
+            Already have an account? <a onclick="navigate('login')">Sign in</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: JOB LISTINGS -->
+    <section id="view-jobs" class="view-panel">
+      <div class="page-hero">
+        <h1 class="page-hero-title">Discover Top Jobs at<br><span class="gradient-text">India's Best Companies</span></h1>
+        <p class="page-hero-sub">Explore curated openings at Razorpay, Flipkart, Infosys, Zerodha & more across India.</p>
+      </div>
+
+      <div class="search-filter-bar">
+        <div class="search-input-wrap">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="search-input" class="search-input" placeholder="Search by title, skill, or keyword..." autocomplete="off">
+        </div>
+        <div class="filter-row">
+          <select id="filter-location" class="filter-select">
+            <option value="ALL">All Locations</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Pune">Pune</option>
+            <option value="Delhi">Delhi NCR</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Remote">Remote</option>
+          </select>
+          <select id="filter-jobtype" class="filter-select">
+            <option value="ALL">All Types</option>
+            <option value="FULL_TIME">Full Time</option>
+            <option value="REMOTE">Remote</option>
+            <option value="INTERNSHIP">Internship</option>
+          </select>
+          <select id="filter-experience" class="filter-select">
+            <option value="ALL">Experience</option>
+            <option value="FRESHER">Fresher</option>
+            <option value="ONE_TO_THREE_YEARS">1-3 Years</option>
+            <option value="THREE_TO_FIVE_YEARS">3-5 Years</option>
+          </select>
+          <button class="btn-ghost" onclick="resetFilters()" id="btn-reset">Clear All</button>
+        </div>
+      </div>
+
+      <div id="jobs-grid" class="jobs-grid"></div>
+    </section>
+
+    <!-- VIEW: JOB DETAIL -->
+    <section id="view-job-detail" class="view-panel">
+      <button class="btn-back" onclick="navigate('jobs')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back to listings
+      </button>
+      <div class="detail-grid">
+        <article class="detail-main">
+          <header class="detail-header">
+            <span id="det-company" class="detail-company">Company</span>
+            <h1 id="det-title" class="detail-title">Job Title</h1>
+            <div class="detail-tags" id="det-tags"></div>
+          </header>
+          <section class="detail-section">
+            <h2 class="detail-section-title">About the Role</h2>
+            <div id="det-description" class="detail-body"></div>
+          </section>
+          <section class="detail-section">
+            <h2 class="detail-section-title">Requirements</h2>
+            <div id="det-requirements" class="detail-body"></div>
+          </section>
+        </article>
+        <aside class="detail-aside">
+          <div class="aside-card">
+            <h3 id="aside-company-name" class="aside-company-name">Company</h3>
+            <p id="aside-company-desc" class="aside-company-desc">Description</p>
+            <div class="aside-meta">
+              <div class="aside-meta-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span id="aside-location">Location</span>
+              </div>
+              <div class="aside-meta-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span id="aside-posted">Posted</span>
+              </div>
+              <div class="aside-meta-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+                <span id="aside-salary">Salary</span>
+              </div>
+            </div>
+          </div>
+          <button class="btn-apply" id="btn-apply-now" onclick="openApplyModal()">
+            Apply Now
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW: CANDIDATE DASHBOARD -->
+    <section id="view-candidate" class="view-panel">
+      <div class="dash-header">
+        <div>
+          <h1 class="dash-title">My Applications</h1>
+          <p class="dash-sub">Track the progress of your submitted applications.</p>
+        </div>
+        <div class="dash-stats" id="candidate-stats"></div>
+      </div>
+      <div id="applications-list" class="applications-list"></div>
+    </section>
+
+    <!-- VIEW: EMPLOYER DASHBOARD -->
+    <section id="view-employer" class="view-panel">
+      <div class="dash-header">
+        <div>
+          <h1 class="dash-title">Applicant Pipeline</h1>
+          <p class="dash-sub">Drag applicant cards between columns to update their status.</p>
+        </div>
+        <button class="btn-primary" style="width:auto; padding:var(--sp-3) var(--sp-6);" onclick="openPostJobModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Post New Job</span>
+        </button>
+      </div>
+      <div class="kanban-board" id="kanban-board">
+        <div class="kanban-col" data-status="APPLIED">
+          <div class="kanban-col-header applied"><span class="kanban-dot applied"></span>Applied <span class="kanban-count" id="kc-APPLIED">0</span></div>
+          <div class="kanban-cards" id="kl-APPLIED"></div>
+        </div>
+        <div class="kanban-col" data-status="SHORTLISTED">
+          <div class="kanban-col-header shortlisted"><span class="kanban-dot shortlisted"></span>Shortlisted <span class="kanban-count" id="kc-SHORTLISTED">0</span></div>
+          <div class="kanban-cards" id="kl-SHORTLISTED"></div>
+        </div>
+        <div class="kanban-col" data-status="HIRED">
+          <div class="kanban-col-header hired"><span class="kanban-dot hired"></span>Hired <span class="kanban-count" id="kc-HIRED">0</span></div>
+          <div class="kanban-cards" id="kl-HIRED"></div>
+        </div>
+        <div class="kanban-col" data-status="REJECTED">
+          <div class="kanban-col-header rejected"><span class="kanban-dot rejected"></span>Rejected <span class="kanban-count" id="kc-REJECTED">0</span></div>
+          <div class="kanban-cards" id="kl-REJECTED"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== POST JOB MODAL ========== -->
+  <div id="post-job-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 620px;">
+      <div class="modal-header">
+        <h2 class="modal-title">Post a New Job Opening</h2>
+        <button class="modal-close" onclick="closePostJobModal()">&times;</button>
+      </div>
+      <form id="post-job-form" onsubmit="handlePostJob(event)">
+        <div class="form-group">
+          <label class="form-label">Job Title</label>
+          <input type="text" id="pj-title" class="form-input" placeholder="e.g. Senior Java Backend Developer" required>
+        </div>
+        <div class="role-selector" style="margin-bottom: var(--sp-4);">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Job Type</label>
+            <select id="pj-type" class="form-input" required>
+              <option value="FULL_TIME">Full Time</option>
+              <option value="REMOTE">Remote</option>
+              <option value="INTERNSHIP">Internship</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Experience Level</label>
+            <select id="pj-exp" class="form-input" required>
+              <option value="FRESHER">Fresher</option>
+              <option value="ONE_TO_THREE_YEARS">1 - 3 Years</option>
+              <option value="THREE_TO_FIVE_YEARS">3 - 5 Years</option>
+            </select>
+          </div>
+        </div>
+        <div class="role-selector" style="margin-bottom: var(--sp-4);">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Location</label>
+            <input type="text" id="pj-location" class="form-input" placeholder="e.g. Bangalore, Karnataka" required>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Min Salary (INR / LPA)</label>
+            <input type="number" id="pj-sal-min" class="form-input" placeholder="e.g. 1200000" min="0" step="50000">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Max Salary (INR / LPA)</label>
+          <input type="number" id="pj-sal-max" class="form-input" placeholder="e.g. 2000000" min="0" step="50000">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Job Description</label>
+          <textarea id="pj-desc" class="form-textarea" rows="4" placeholder="Describe the role responsibilities..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Requirements</label>
+          <textarea id="pj-req" class="form-textarea" rows="3" placeholder="Key skills & qualifications needed..."></textarea>
+        </div>
+        <div id="post-job-error" class="form-error"></div>
+        <button type="submit" class="btn-primary" id="post-job-btn">
+          <span>Publish Job Opening</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== APPLY MODAL ========== -->
+  <div id="apply-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">Submit Application</h2>
+        <button class="modal-close" onclick="closeApplyModal()">&times;</button>
+      </div>
+      <form id="apply-form" onsubmit="handleApply(event)">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" id="apply-name" class="form-input" placeholder="e.g. Ravi Kumar" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" id="apply-phone" class="form-input" placeholder="+91 98765 43210" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Current Location</label>
+          <input type="text" id="apply-location" class="form-input" placeholder="e.g. Bangalore, Karnataka" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Total Experience (Years)</label>
+          <input type="number" id="apply-experience" class="form-input" placeholder="e.g. 3" min="0" max="40" step="0.5" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Resume (PDF, DOC, DOCX — Max 5MB)</label>
+          <div id="dropzone" class="dropzone">
+            <svg class="dropzone-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <p class="dropzone-text">Drag & drop or <span class="dropzone-link">browse</span></p>
+            <p class="dropzone-hint">PDF, DOC, DOCX up to 5MB</p>
+            <p id="file-display" class="dropzone-file"></p>
+          </div>
+          <input type="file" id="file-input" accept=".pdf,.doc,.docx" hidden>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Cover Note (optional)</label>
+          <textarea id="cover-note" class="form-textarea" rows="3" placeholder="Why are you a great fit for this role?"></textarea>
+        </div>
+        <div id="apply-error" class="form-error"></div>
+        <button type="submit" class="btn-primary" id="apply-btn">
+          <span>Submit Application</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== TOAST ========== -->
+  <div id="toast" class="toast"></div>
+
+  <script src="api.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
